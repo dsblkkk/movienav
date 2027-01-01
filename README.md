@@ -1,6 +1,6 @@
 # 视界导航
 
-一个 Netflix 风格的影视导航网站，纯静态实现，可轻松部署到 Cloudflare Pages 或 GitHub Pages。
+一个影视导航网站，纯静态实现，可轻松部署到 Cloudflare Pages 或 GitHub Pages。
 
 ## 特点
 
@@ -10,7 +10,8 @@
   - 快速加载
 
 - **界面设计**
-  - Netflix 风格的深色主题
+  - 明亮渐变主题，卡片式布局
+  - 支持关键词搜索与标签筛选
   - 响应式布局，适配多种设备
   - 平滑过渡动画
   - 精心设计的卡片交互效果
@@ -33,6 +34,7 @@
 .
 ├── README.md        # 项目说明文档
 ├── index.html       # 主页面，包含所有 HTML、CSS 和 JavaScript
+├── CNAME            # 自定义域名配置
 └── LICENSE          # MIT 许可证文件
 ```
 
@@ -66,25 +68,27 @@
 
 ### 修改网站数据
 
-编辑 `index.html` 文件中的 `<script>` 标签内的 `sites` 数组：
+编辑 `index.html` 中 `<script type="application/json" id="sites-data">` 内的 `sites` 数组：
 
-```javascript
-const sites = [
+```json
+{
+  "sites": [
     {
-        "title": "网站名称",
-        "url": "https://example.com",
-        "desc": "网站描述",
-        "tags": ["标签1", "标签2"],
-        "icon": "fa-solid fa-play"
+      "name": "网站名称",
+      "url": "https://example.com",
+      "description": "网站描述",
+      "tags": ["标签1", "标签2"],
+      "icon": "fa-solid fa-play"
     }
-];
+  ]
+}
 ```
 
 每个网站对象包含以下字段：
 
-- `title`: 网站名称
+- `name`: 网站名称
 - `url`: 网站链接地址
-- `desc`: 网站简短描述
+- `description`: 网站简短描述
 - `tags`: 网站标签数组
 - `icon`: Font Awesome 图标类名（可选，默认使用 fa-solid fa-play）
 
