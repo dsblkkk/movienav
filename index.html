@@ -1,8 +1,16 @@
-<html>
+<!DOCTYPE html>
+<html lang="zh-CN">
   <head>
-    <base href="https://web.903299.xyz/" />
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="视界导航：聚合热门影视站点，支持搜索与标签筛选，快速找到想看的电影、电视剧和动漫资源。" />
+    <meta name="theme-color" content="#7C3AED" />
+    <meta property="og:title" content="视界导航" />
+    <meta property="og:description" content="聚合热门影视站点，支持搜索与标签筛选。" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E" />
     <title>视界导航</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
@@ -98,21 +106,6 @@
         gap: 15px;
       }
 
-      .logo {
-        width: 40px;
-        height: 40px;
-        background: var(--gradient);
-        border-radius: var(--radius-lg);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        animation: float 3s ease-in-out infinite;
-      }
-
-      .logo i {
-        font-size: 24px;
-        color: white;
-      }
 
       .site-name {
         background: linear-gradient(135deg, var(--primary), var(--secondary));
@@ -143,36 +136,10 @@
         animation: gradient 15s ease infinite;
       }
 
-      .hero-section {
-        text-align: center;
-        margin-bottom: 60px;
-        animation: slideIn 0.6s ease-out 0.1s both;
-      }
-
-      .hero-title {
-        font-size: 3.5rem;
-        font-weight: 900;
-        margin-bottom: 20px;
-        background: linear-gradient(135deg, var(--primary), var(--secondary));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        letter-spacing: -1px;
-        line-height: 1.2;
-      }
-
-      .hero-subtitle {
-        font-size: 1.2rem;
-        color: var(--text-secondary);
-        max-width: 600px;
-        margin: 0 auto 40px;
-        font-weight: 400;
-      }
-
       .section-title {
         font-size: 2.5rem;
         margin: 0 0 50px;
-        font2-weight: 800;
+        font-weight: 800;
         color: var(--text-primary);
         position: relative;
         display: inline-block;
@@ -189,6 +156,63 @@
         border-radius: 2px;
       }
 
+      .controls {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 0 0 10px;
+      }
+
+      .search-box {
+        width: 100%;
+        max-width: 520px;
+        padding: 14px 20px;
+        font-size: 1rem;
+        border: 2px solid var(--border);
+        border-radius: 50px;
+        background: var(--bg-card);
+        color: var(--text-primary);
+        outline: none;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .search-box:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15);
+      }
+
+      .filter-tags {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .filter-tag {
+        border: 2px solid var(--border);
+        background: var(--bg-card);
+        color: var(--text-secondary);
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .filter-tag:hover,
+      .filter-tag.active {
+        background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+        border-color: transparent;
+        color: white;
+      }
+
+      .empty-state {
+        text-align: center;
+        color: var(--text-secondary);
+        padding: 60px 20px;
+        font-size: 1.05rem;
+      }
+
       .sites-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -197,6 +221,9 @@
       }
 
       .site-card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
         background: var(--bg-card);
         border-radius: var(--radius-xl);
         overflow: hidden;
@@ -209,7 +236,8 @@
         animation: slideIn 0.6s ease-out backwards;
       }
 
-      .site-card:hover {
+      .site-card:hover,
+      .site-card:focus-visible {
         transform: translateY(-10px) scale(1.02);
         border-color: var(--primary);
         box-shadow: var(--shadow-xl);
@@ -288,15 +316,12 @@
 
       .tag:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4888888px 12px rgba(124, 58, 237, 0.25);
+        box-shadow: 0 8px 12px rgba(124, 58, 237, 0.25);
       }
 
       @media (max-width: 1200px) {
         .sites-grid {
           grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        }
-        .hero-title {
-          font-size: 3rem;
         }
       }
 
@@ -307,7 +332,7 @@
 
         .logo {
           width: 36px;
-          height: the  36px;
+          height: 36px;
         }
 
         .logo i {
@@ -318,14 +343,7 @@
           font-size: 1.5rem;
         }
 
-        .hero-title {
-          font-size: 2.5rem;
-        }
 
-        .hero-subtitle {
-          font-size: 1rem;
-          padding: 0 20px;
-        }
 
         .section-title {
           font-size: 2rem;
@@ -357,9 +375,6 @@
           padding: 120px 20px 60px;
         }
 
-        .hero-title {
-          font-size: 2rem;
-        }
 
         .section-title {
           font-size: 1.7rem;
@@ -539,6 +554,13 @@
       ::-webkit-scrollbar-thumb:hover {
         background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
       }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -556,21 +578,26 @@
     </header>
 
     <template id="site-card-template">
-      <div class="site-card">
+      <a class="site-card" target="_blank" rel="noopener noreferrer">
         <h3 class="site-title">
-          <i class="site-icon"></i>
+          <i class="site-icon" aria-hidden="true"></i>
           <span class="title-text"></span>
         </h3>
         <p class="site-desc"></p>
         <div class="site-tags"></div>
-      </div>
+      </a>
     </template>
 
     <main class="main-content">
       <h2 class="section-title">热门影视导航</h2>
+      <div class="controls">
+        <input class="search-box" id="search-box" type="search" placeholder="搜索站点名称、描述或标签…" aria-label="搜索站点" />
+        <div class="filter-tags" id="filter-tags" role="group" aria-label="按标签筛选"></div>
+      </div>
       <div class="sites-grid" id="sites-container">
         <!-- 卡片将通过 JavaScript 动态生成 -->
       </div>
+      <p class="empty-state" id="empty-state" hidden>没有找到匹配的站点，换个关键词试试。</p>
     </main>
 
     <!-- 备案信息开始 -->
@@ -579,13 +606,13 @@
         Copyright &copy; <span id="current-year"></span> dsblkkk all right reserved
       </p>
       <p>
-        <a href="https://icp.gov.moe/?keyword=20250822" target="_blank" style="color:#8899aa;text-decoration:none;">
+        <a href="https://icp.gov.moe/?keyword=20250822" target="_blank" rel="noopener noreferrer" style="color:#8899aa;text-decoration:none;">
           <img style="width:20px;height:20px;margin-bottom:-4px" src="https://moe.one/view/img/ico64.png" alt="萌ICP备"/>
           萌ICP备20250822号
         </a>
       </p>
       <p>
-        <a class="travel-link" href="https://travel.moe/go.html?travel=on" title="异次元之旅-跃迁-我们一起去萌站成员的星球旅行吧！" target="_blank">
+        <a class="travel-link" href="https://travel.moe/go.html?travel=on" title="异次元之旅-跃迁-我们一起去萌站成员的星球旅行吧！" target="_blank" rel="noopener noreferrer">
           <img src="https://travel.moe/images/icon/icon64green.png" style="width:24px;height:24px" alt="异次元之旅">异次元之旅
         </a>
       </p>
@@ -687,10 +714,10 @@
       "tags": ["在线观看", "欧美剧", "更新快"]
     },
     {
-      "name": "LIBVIO",
+      "name": "LIBVIO（备用）",
       "url": "https://www.libvio.fun/",
       "icon": "fa-solid fa-film",
-      "description": "高清影视在线观看，无广告干扰，用户体验优秀。",
+      "description": "LIBVIO 备用域名，高清影视在线观看，无广告干扰，用户体验优秀。",
       "tags": ["高清", "无广告", "体验好"]
     },
     {
@@ -744,46 +771,82 @@
       window.addEventListener("scroll", () => {
         const header = document.querySelector(".header");
         if (window.scrollY > 50) {
-          header.style.background = "#0a0e1a";
+          header.style.background = "rgba(255, 255, 255, 0.98)";
+          header.style.boxShadow = "0 4px 6px -1px rgba(0, 0, 0, 0.1)";
         } else {
-          header.style.background =
-            "linear-gradient(180deg, rgba(10, 14, 26, 0.95) 0%, rgba(10, 14, 26, 0.75) 50%, rgba(10, 14, 26, 0) 100%)";
+          header.style.background = "rgba(255, 255, 255, 0.95)";
+          header.style.boxShadow = "0 1px 3px rgba(0, 0, 0, 0.1)";
         }
       });
 
       document.addEventListener("DOMContentLoaded", () => {
         const template = document.getElementById("site-card-template");
         const container = document.getElementById("sites-container");
+        const searchBox = document.getElementById("search-box");
+        const filterTags = document.getElementById("filter-tags");
+        const emptyState = document.getElementById("empty-state");
         const sitesData = JSON.parse(
           document.getElementById("sites-data").textContent
         );
+        let activeTag = "";
 
-        sitesData.sites.forEach((site) => {
-          const card = template.content.cloneNode(true);
-
-          // 设置点击事件
-          card.querySelector(".site-card").onclick = () =>
-            window.open(site.url);
-
-          // 设置图标和标题
-          const icon = card.querySelector(".site-icon");
-          icon.className = `${site.icon} site-icon`;
-          card.querySelector(".title-text").textContent = site.name;
-
-          // 设置描述
-          card.querySelector(".site-desc").textContent = site.description;
-
-          // 设置标签
-          const tagsContainer = card.querySelector(".site-tags");
-          site.tags.forEach((tag) => {
-            const span = document.createElement("span");
-            span.className = "tag";
-            span.textContent = tag;
-            tagsContainer.appendChild(span);
+        function render() {
+          const keyword = searchBox.value.trim().toLowerCase();
+          container.replaceChildren();
+          const matched = sitesData.sites.filter((site) => {
+            const inTag = !activeTag || site.tags.includes(activeTag);
+            const haystack = [site.name, site.description, ...site.tags]
+              .join(" ")
+              .toLowerCase();
+            return inTag && (!keyword || haystack.includes(keyword));
           });
 
-          container.appendChild(card);
+          matched.forEach((site) => {
+            const card = template.content.cloneNode(true);
+            const link = card.querySelector(".site-card");
+            link.href = site.url;
+            link.setAttribute("aria-label", `${site.name}（在新标签页打开）`);
+
+            const icon = card.querySelector(".site-icon");
+            icon.className = `${site.icon || "fa-solid fa-play"} site-icon`;
+            card.querySelector(".title-text").textContent = site.name;
+            card.querySelector(".site-desc").textContent = site.description;
+
+            const tagsContainer = card.querySelector(".site-tags");
+            site.tags.forEach((tag) => {
+              const span = document.createElement("span");
+              span.className = "tag";
+              span.textContent = tag;
+              tagsContainer.appendChild(span);
+            });
+
+            container.appendChild(card);
+          });
+
+          emptyState.hidden = matched.length > 0;
+        }
+
+        const allTags = [...new Set(sitesData.sites.flatMap((site) => site.tags))];
+        ["", ...allTags].forEach((tag) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "filter-tag" + (tag === "" ? " active" : "");
+          button.textContent = tag || "全部";
+          button.setAttribute("aria-pressed", tag === "" ? "true" : "false");
+          button.addEventListener("click", () => {
+            activeTag = tag;
+            filterTags.querySelectorAll(".filter-tag").forEach((el) => {
+              const selected = el === button;
+              el.classList.toggle("active", selected);
+              el.setAttribute("aria-pressed", selected ? "true" : "false");
+            });
+            render();
+          });
+          filterTags.appendChild(button);
         });
+
+        searchBox.addEventListener("input", render);
+        render();
 
         // 设置动态备案年份
         document.getElementById('current-year').textContent = new Date().getFullYear();
